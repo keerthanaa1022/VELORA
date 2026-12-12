@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --velora-emerald: #183d35;
+  --velora-sage: #78917b;
+  --velora-soft-sage: #d8dccb;
+  --velora-ivory: #f5f1e8;
+  --velora-sand: #b99b72;
+  --velora-charcoal: #35423b;
+  --velora-white: #ffffff;
+}
+
+@layer base {
+  html {
+    font-family: 'Lato', system-ui, -apple-system, sans-serif;
+    background-color: #f5f1e8;
+    color: #35423b;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    background-color: #0e1d19;
+    color: #f5f1e8;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* WCAG 2.2 AA Focus Indicators */
+  *:focus-visible {
+    outline: 2px solid #b99b72;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.velora-container {
+  @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm bg-velora-emerald px-5 py-2.5 text-sm font-bold tracking-wide text-white transition hover:bg-velora-emerald-dark disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm border border-velora-emerald px-5 py-2.5 text-sm font-bold tracking-wide text-velora-emerald transition hover:bg-velora-emerald hover:text-white dark:border-velora-sand dark:text-velora-ivory dark:hover:bg-velora-sand dark:hover:text-velora-emerald-dark disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm px-3 py-2 text-sm font-medium text-velora-charcoal transition hover:bg-velora-soft-sage/40 dark:text-velora-ivory dark:hover:bg-white/10;
+}
+
+.input-field {
+  @apply w-full rounded-sm border border-velora-soft-sage bg-white px-3.5 py-2.5 text-sm text-velora-charcoal placeholder:text-velora-sage focus:border-velora-emerald focus:outline-none dark:border-velora-charcoal dark:bg-[#132924] dark:text-velora-ivory;
+}
+
+.card-luxury {
+  @apply rounded-sm border border-velora-soft-sage/80 bg-white shadow-subtle dark:border-velora-charcoal dark:bg-[#132924];
+}
